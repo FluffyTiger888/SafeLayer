@@ -1,0 +1,73 @@
+/* SafeLayer: custom styles (Tailwind utilities come from the CDN) */
+
+body {
+    background-color: #FAF8F4;
+    color: #1A1E1C;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+    overflow-x: hidden;
+}
+
+html[lang="bn"] body {
+    line-height: 1.75;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #FAF8F4;
+}
+::-webkit-scrollbar-thumb {
+    background: #8FA89B;
+    border-radius: 999px;
+}
+
+/* High-clarity luminous glassmorphism utilities */
+.glass-nav {
+    background: rgba(250, 248, 244, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(27, 77, 62, 0.12);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(27, 77, 62, 0.12);
+}
+
+/* Custom Range Slider */
+input[type="range"].editorial-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(27, 77, 62, 0.16);
+    border-radius: 999px;
+    outline: none;
+}
+input[type="range"].editorial-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #C87D63;
+    border: 3px solid #FAF8F4;
+    box-shadow: 0 2px 8px rgba(27, 77, 62, 0.22);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+input[type="range"].editorial-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Waveform bar animation */
+@keyframes wavePulse {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+}
+.wave-bar-active {
+    animation: wavePulse 0.7s ease-in-out infinite;
+}

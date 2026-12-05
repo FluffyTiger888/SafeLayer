@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find your skin type and get a simple routine in 3 quick questions. English and Bangla.">
+<meta name="theme-color" content="#9c8257">
+<title>App &amp; Guides — SafeLayer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=Hind+Siliguri:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body class="page-download">
+<a class="skip" href="#main" data-i18n="skip_main">Skip to content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div class="announce"><div class="wrap"><span data-i18n="announce">Free 3-step skin check • English & বাংলা</span>
+  <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch language"><span data-icon="languages"></span><span id="lang-label">বাংলা</span></button>
+</div></div>
+<header class="topbar">
+  <nav class="wrap nav">
+    <div class="nav-side"><button type="button" class="icon-btn menu-btn" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span data-icon="menu"></span></button>
+      <div class="nav-links"><a href="index.html"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a></div></div>
+    <a href="index.html" class="logo">SAFE<em>LAYER</em></a>
+    <div class="nav-side end"><div class="nav-links"><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html" class="is-current" aria-current="page"><span data-i18n="nav_download">Download</span></a></div>
+      <div class="nav-actions"><div id="auth-nav-container"></div>
+      <button type="button" class="pill pill-bag" onclick="toggleBagDrawer()" aria-label="Open your routine bag"><span data-icon="bag"></span><span id="bag-count">0</span></button></div></div>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu wrap" hidden><a href="index.html"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html" class="is-current" aria-current="page"><span data-i18n="nav_download_full">Download App & Guides</span></a></div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap page-hero-in">
+  <div><span data-i18n="dl_kicker" class="kicker">03 // DIGITAL ATELIER & GUIDES</span><h1 data-i18n="dl_title">Download Companion <span class="italic text-sage">App & Guides</span></h1><p data-i18n="dl_desc">Track daily skin hydration, scan ingredient compatibility, and download printable dermatologist reference charts for offline ritual guidance.</p></div>
+  <div class="page-art" aria-hidden="true"><div class="group left" aria-hidden="true"><img src="assets/img/hero-left.webp" alt="" width="900" height="1200"></div><div class="group right" aria-hidden="true"><img src="assets/img/hero-right.webp" alt="" width="900" height="1200"></div></div>
+</div></section>
+<section id="download-section" class="section">
+  <div class="wrap">
+  <div class="dl-grid">
+    <div class="app-card">
+      <div class="app-top">
+        <div class="app-info">
+          <span data-i18n="dl_app_badge" class="kicker">iOS & ANDROID • v2.4</span>
+          <h3 data-i18n="dl_app_heading">SafeLayer Pocket Lab</h3>
+          <p data-i18n="dl_app_sub">Log AM/PM formulations, monitor local UV & humidity levels in Dhaka or worldwide, and sync voice notes directly with our skin specialists.</p>
+          <div class="stores">
+            <button type="button" class="store store-dark" onclick="openAppDownloadModal('App Store (iOS)')"><span data-icon="phone"></span><span><small data-i18n="dl_ios_small">Download on</small><b>App Store (iOS)</b></span></button>
+            <button type="button" class="store" onclick="openAppDownloadModal('Google Play (Android)')"><span data-icon="play"></span><span><small data-i18n="dl_android_small">Get it on</small><b>Google Play</b></span></button>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-bar"><span>09:41</span><i></i><span>100%</span></div>
+          <div class="phone-box">
+            <small data-i18n="phone_score_lbl">Hydration Index</small>
+            <div class="score"><b>92%</b><em>+8% ↑</em></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="phone-box mint">
+            <small data-i18n="phone_ritual_lbl">AM Cellular Ritual</small>
+            <p><span data-icon="check"></span>Azelaic Clarity Drops</p>
+            <p><span data-icon="check"></span>Ceramide-5 Veil</p>
+          </div>
+        </div>
+      </div>
+      <div class="app-foot"><span data-i18n="dl_rating">★ 4.9 Clinical User Rating</span><span data-i18n="dl_offline">Offline Bilingual Mode (EN / বাংলা)</span></div>
+    </div>
+    <div class="guides"><article class="guide reveal">
+    <span class="guide-icon g1"><span data-icon="file"></span></span>
+    <div><span class="guide-kicker">GUIDE 01 • DIAGNOSTIC CHART</span><h3 data-i18n="guide_1_title">5-Minute Skin Type & Blotting Sheet</h3><p data-i18n="guide_1_desc">Step-by-step home assessment chart for Oily, Dry, Combination & Sensitive zones.</p></div>
+    <button type="button" class="btn btn-light btn-sm" onclick="downloadClinicalGuide(1)"><span data-icon="download"></span><span data-i18n="dl_btn">Download</span></button>
+</article>
+<article class="guide reveal">
+    <span class="guide-icon g2"><span data-icon="layers"></span></span>
+    <div><span class="guide-kicker">GUIDE 02 • FORMULATION MATRIX</span><h3 data-i18n="guide_2_title">Active Ingredient & pH Layering Guide</h3><p data-i18n="guide_2_desc">Safe combinations for Azelaic Acid, Ceramides, Niacinamide, and Botanical Retinoids.</p></div>
+    <button type="button" class="btn btn-light btn-sm" onclick="downloadClinicalGuide(2)"><span data-icon="download"></span><span data-i18n="dl_btn">Download</span></button>
+</article>
+<article class="guide reveal">
+    <span class="guide-icon g3"><span data-icon="calendar"></span></span>
+    <div><span class="guide-kicker">GUIDE 03 • 28-DAY TRACKER</span><h3 data-i18n="guide_3_title">28-Day Cellular Barrier Recovery Journal</h3><p data-i18n="guide_3_desc">Printable AM/PM habit tracker aligned with your skin’s natural 28-day renewal cycle.</p></div>
+    <button type="button" class="btn btn-light btn-sm" onclick="downloadClinicalGuide(3)"><span data-icon="download"></span><span data-i18n="dl_btn">Download</span></button>
+</article>
+</div>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand"><i></i>SAFELAYER LABORATORIES</span>
+    <p data-i18n="disclaimer">This is a prototype and not medical advice. For ongoing skin problems, see a dermatologist.</p>
+    <p data-i18n="footer_copy">© 2026 SAFELAYER. DHAKA • ZURICH • KYOTO.</p>
+  </div>
+</footer>
+<div id="mobile-cta" class="mobile-cta"><a class="btn btn-primary btn-lg" href="consultation.html"><span data-i18n="hero_cta_primary">Answer 3 Skin Questions</span><span data-icon="arrowRight"></span></a></div>
+<dialog id="auth-modal" class="modal">
+  <div class="dialog-head"><span class="dialog-id">SAFELAYER ID</span><button type="button" class="icon-btn" onclick="closeAuthModal()" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="tabs">
+    <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" data-i18n="auth_login_tab">Log in</button>
+    <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" data-i18n="auth_signup_tab">Sign up</button>
+  </div>
+  <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+    <label id="auth-name-field" hidden><span data-i18n="auth_name_label">Full Name</span><input type="text" id="auth-name" autocomplete="name" placeholder="e.g., Ayesha Rahman"></label>
+    <label><span data-i18n="auth_email_label">Email Address</span><input type="email" id="auth-email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label><span data-i18n="auth_pass_label">Password</span><span class="pass"><input type="password" id="auth-password" required placeholder="••••••••"><button type="button" onclick="togglePassword(this)" data-i18n="auth_show">Show</button></span></label>
+    <p data-i18n="auth_demo" class="fine">Demo login only. Please do not use a real password.</p>
+    <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Log in</button>
+  </form>
+</dialog>
+<dialog id="app-download-modal" class="modal app-modal">
+  <div class="dialog-head"><span class="dialog-id">MOBILE POCKET LAB</span><button type="button" class="icon-btn" onclick="closeAppDownloadModal()" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="qr"><svg viewBox="0 0 100 100"  fill="currentColor">
+                    <rect x="8" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="16" y="16" width="10" height="10" rx="1"/>
+                    <rect x="66" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="74" y="16" width="10" height="10" rx="1"/>
+                    <rect x="8" y="66" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="16" y="74" width="10" height="10" rx="1"/>
+                    <rect x="44" y="12" width="12" height="12" rx="2" fill="#C87D63"/>
+                    <rect x="44" y="44" width="12" height="12" rx="2"/>
+                    <rect x="66" y="46" width="10" height="24" rx="2"/>
+                    <rect x="82" y="62" width="10" height="28" rx="2" fill="#C87D63"/>
+                    <rect x="44" y="70" width="16" height="10" rx="2"/>
+                </svg></div>
+  <h3 id="app-modal-platform">App Store (iOS)</h3>
+  <p data-i18n="app_modal_desc">Scan with your phone camera or click below to initiate direct installer package.</p>
+  <button type="button" class="btn btn-dark btn-block" onclick="triggerDirectInstaller()"><span data-i18n="app_modal_btn">Start Direct Download</span></button>
+</dialog>
+<dialog id="bag-drawer" class="drawer">
+  <div class="drawer-in">
+    <div class="dialog-head"><h3 data-i18n="bag_title">Your Daily Regimen</h3><button type="button" class="icon-btn" onclick="toggleBagDrawer()" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div id="bag-items"></div>
+    <div class="drawer-foot">
+      <div class="total"><span data-i18n="bag_total">TOTAL</span><strong id="bag-total">$0</strong></div>
+      <button type="button" id="checkout-btn" class="btn btn-primary btn-block" onclick="reserveRoutine()" data-i18n="bag_checkout">Reserve (demo)</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast-banner" role="status" aria-live="polite"><span id="toast-text"></span></div>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/i18n/en.js"></script>
+<script src="assets/js/i18n/bn.js"></script>
+<script src="assets/js/i18n/i18n.js"></script>
+<script src="assets/js/data/video-chapters.js"></script>
+<script src="assets/js/data/formulations.js"></script>
+<script src="assets/js/data/guides.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/media.js"></script>
+<script src="assets/js/consultation.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

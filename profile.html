@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeLayer — Member Skin Profile</title>
+
+    <!-- Tailwind CSS & Theme Configuration (Matches Main Site) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind.config.js"></script>
+    <script>
+        // Fallback theme definition if opened standalone outside the project folder
+        if (!window.tailwind || !tailwind.config || !tailwind.config.theme) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            alabaster: '#FAF8F4',
+                            alabasterDark: '#F4F1EA',
+                            charcoal: '#1A1E1C',
+                            charcoalSoft: '#2E3430',
+                            sage: '#1B4D3E',
+                            sageMuted: '#8FA89B',
+                            sageLight: '#E3ECE7',
+                            terracotta: '#C87D63',
+                            terracottaDark: '#B0664D',
+                            hairline: 'rgba(27, 77, 62, 0.12)'
+                        },
+                        fontFamily: {
+                            serif: ['"Cormorant Garamond"', '"Noto Sans Bengali"', 'Georgia', 'serif'],
+                            sans: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', '"Noto Sans Bengali"', 'monospace'],
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <style>
+        body {
+            background-color: #FAF8F4;
+            color: #1A1E1C;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+        }
+        html[lang="bn"] body { line-height: 1.75; }
+        .glass-nav {
+            background: rgba(250, 248, 244, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(27, 77, 62, 0.12);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(27, 77, 62, 0.12);
+        }
+        @keyframes wavePulse {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-playing span {
+            animation: wavePulse 0.65s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-charcoal min-h-screen flex flex-col">
+
+    <!-- =====================================================================
+         1. FLOATING HEADER BAR (Matches index.html)
+    ====================================================================== -->
+    <header class="sticky top-4 z-40 px-3 sm:px-6 lg:px-10 pt-4">
+        <nav class="max-w-7xl 2xl:max-w-[1480px] mx-auto glass-nav rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-sm">
+            <!-- Brand Wordmark -->
+            <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta group-hover:scale-125 transition-transform"></span>
+                <span class="font-mono text-xs sm:text-sm tracking-[0.2em] font-medium uppercase text-charcoal">
+                    SAFE<span class="text-sage">LAYER</span>
+                </span>
+            </a>
+
+            <!-- Breadcrumb / Back Link -->
+            <div class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.14em] font-medium text-charcoal/75">
+                <a href="index.html" class="hover:text-terracotta transition-colors flex items-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="back_home">Back to Home</span>
+                </a>
+                <span class="text-sage/30">|</span>
+                <span class="font-mono text-sage" data-i18n="nav_member_portal">Member Skin Portal</span>
+            </div>
+
+            <!-- Right Controls: EN / বাংলা Toggle & Member Status -->
+            <div class="flex items-center gap-2.5">
+                <button
+                    id="lang-toggle-btn"
+                    onclick="toggleProfileLang()"
+                    aria-label="Switch Language between English and Bangla"
+                    class="px-3.5 py-1.5 rounded-full border border-sage/25 bg-white/95 hover:border-sage hover:bg-sageLight/50 transition-all flex items-center gap-1.5 text-xs font-mono font-medium text-charcoal shadow-2xs whitespace-nowrap"
+                >
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-sage"></i>
+                    <span id="lang-label">EN / বাংলা</span>
+                </button>
+
+                <div class="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-sageLight/80 border border-sage/25">
+                    <span id="nav-avatar-initial" class="w-6 h-6 rounded-full bg-sage text-white font-mono text-xs flex items-center justify-center uppercase">A</span>
+                    <span id="nav-user-name" class="text-xs font-medium text-charcoal max-w-[110px] truncate max-sm:hidden">Amina Rahman</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         2. MAIN PROFILE WORKSPACE (Sidebar + Multi-Tab Clinical Views)
+    ====================================================================== -->
+    <main class="flex-1 max-w-7xl 2xl:max-w-[1480px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- LEFT SIDEBAR: Member Identity, Skin Summary & Tab Navigation -->
+            <aside class="lg:col-span-4 xl:col-span-3 glass-card rounded-3xl p-6 shadow-xs lg:sticky lg:top-24">
+                <!-- Avatar & Member ID -->
+                <div class="flex flex-col items-center text-center pb-6 border-b border-hairline">
+                    <div class="relative group">
+                        <div class="w-24 h-24 rounded-full p-1 border-2 border-terracotta/60 bg-alabasterDark overflow-hidden shadow-sm">
+                            <img
+                                id="profile-avatar-img"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23E3ECE7'/%3E%3Ccircle cx='60' cy='46' r='22' fill='%231B4D3E' opacity='0.85'/%3E%3Cpath d='M22 108c4-22 20-34 38-34s34 12 38 34' fill='%231B4D3E' opacity='0.85'/%3E%3C/svg%3E"
+                                alt="Member Portrait"
+                                class="w-full h-full object-cover rounded-full"
+                            />
+                        </div>
+                        <label for="avatar-upload-input" title="Update Photo" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-sage text-alabaster hover:bg-terracotta transition-colors flex items-center justify-center cursor-pointer shadow-md border-2 border-white">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        </label>
+                        <input type="file" id="avatar-upload-input" accept="image/*" class="hidden" onchange="handleAvatarChange(event)" />
+                    </div>
+
+                    <h1 id="sidebar-name" class="font-serif text-2xl text-charcoal mt-3.5 font-medium">Amina Rahman</h1>
+                    <p id="sidebar-email" class="text-xs text-charcoal/60 font-mono mt-0.5">amina.rahman@example.com</p>
+
+                    <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-alabasterDark border border-hairline">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+                        <span class="font-mono text-[11px] tracking-wider text-charcoal/80">MEMBER ID: #DB-50391</span>
+                    </div>
+
+                    <button type="button" onclick="toggleProfileLang()" class="mt-3 px-4 py-1.5 rounded-full border border-terracotta/40 bg-white text-xs font-mono flex items-center gap-2 hover:border-sage transition-colors">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-terracotta"></i>
+                        <span>EN / বাংলা</span>
+                    </button>
+                </div>
+
+                <!-- Clinical Skin Profile Snapshot -->
+                <div class="py-5 border-b border-hairline space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-sage" data-i18n="skin_snapshot">Skin Profile</span>
+                        <button onclick="switchProfileTab('settings')" class="text-[11px] font-mono text-terracotta hover:underline" data-i18n="edit_btn">Edit</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="p-2.5 rounded-2xl bg-alabasterDark/80 border border-hairline">
+                            <span class="block text-[10px] font-mono uppercase text-charcoal/55" data-i18n="lbl_age_gender">Age / Gender</span>
+                            <span id="snap-age-gender" class="text-xs font-medium text-charcoal mt-0.5 block">32 • Female</span>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-alabasterDark/80 border border-hairline">
+                            <span class="block text-[10px] font-mono uppercase text-charcoal/55" data-i18n="lbl_skin_type">Skin Type</span>
+                            <span id="snap-skin-type" class="text-xs font-medium text-sage mt-0.5 block">Combination</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vertical Tab Navigation -->
+                <nav class="pt-5 space-y-1.5" aria-label="Profile Sections">
+                    <button onclick="switchProfileTab('overview')" id="tab-btn-overview" class="profile-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-sage text-alabaster text-xs font-medium transition-all">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            <span data-i18n="tab_overview">Skin Overview</span>
+                        </span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
+                    </button>
+
+                    <button onclick="switchProfileTab('consultations')" id="tab-btn-consultations" class="profile-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-charcoal/80 hover:bg-sageLight/60 text-xs font-medium transition-all">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-sage"></i>
+                            <span data-i18n="tab_consultations">Consultations & Media</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px]">3</span>
+                    </button>
+
+                    <button onclick="switchProfileTab('regimen')" id="tab-btn-regimen" class="profile-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-charcoal/80 hover:bg-sageLight/60 text-xs font-medium transition-all">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="flask-conical" class="w-4 h-4 text-sage"></i>
+                            <span data-i18n="tab_regimen">Saved Regimen</span>
+                        </span>
+                    </button>
+
+                    <button onclick="switchProfileTab('orders')" id="tab-btn-orders" class="profile-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-charcoal/80 hover:bg-sageLight/60 text-xs font-medium transition-all">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="package" class="w-4 h-4 text-sage"></i>
+                            <span data-i18n="tab_orders">Formulation Orders</span>
+                        </span>
+                    </button>
+
+                    <button onclick="switchProfileTab('settings')" id="tab-btn-settings" class="profile-tab-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-charcoal/80 hover:bg-sageLight/60 text-xs font-medium transition-all">
+                        <span class="flex items-center gap-2.5">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sage"></i>
+                            <span data-i18n="tab_settings">Account & Skin Settings</span>
+                        </span>
+                    </button>
+                </nav>
+
+                <!-- Sign Out Action -->
+                <div class="pt-5 mt-5 border-t border-hairline">
+                    <a href="index.html" onclick="handleSignOutToast()" class="w-full py-2.5 px-4 rounded-full border border-sage/25 hover:border-terracotta hover:text-terracotta transition-colors flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider text-charcoal/75">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="btn_signout">Sign Out</span>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- RIGHT CONTENT PANEL -->
+            <section class="lg:col-span-8 xl:col-span-9 space-y-6">
+
+                <!-- =========================================================
+                     TAB 1: SKIN OVERVIEW (Default Active View)
+                     Score + consultations | AM/PM tracker | Recent orders
+                ========================================================== -->
+                <div id="view-overview" class="profile-view grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                    <div class="xl:col-span-5 space-y-5">
+                        <!-- Skin Barrier & Hydration Health Score Card -->
+                        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage" data-i18n="bio_telemetry">Bio-Telemetry Index</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-sageLight text-sage font-mono text-[10px]" data-i18n="updated_today">UPDATED TODAY</span>
+                                </div>
+                                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2" data-i18n="score_title">Skin Barrier & Hydration Score</h2>
+                            </div>
+
+                            <div class="my-5 flex flex-col sm:flex-row xl:flex-col 2xl:flex-row items-center gap-5">
+                                <!-- Dual Concentric SVG Progress Ring -->
+                                <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="#E3ECE7" stroke-width="9" />
+                                        <circle cx="60" cy="60" r="50" fill="none" stroke="#1B4D3E" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="38" />
+                                        <circle cx="60" cy="60" r="36" fill="none" stroke="#F4F1EA" stroke-width="8" />
+                                        <circle cx="60" cy="60" r="36" fill="none" stroke="#C87D63" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="18" />
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span class="font-serif text-3xl font-semibold text-charcoal">91</span>
+                                        <span class="font-mono text-[10px] uppercase tracking-widest text-charcoal/60">/ 100</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3.5 flex-1 w-full">
+                                    <div class="p-3 rounded-2xl bg-alabasterDark/70 border border-hairline">
+                                        <div class="flex justify-between items-center text-xs">
+                                            <span class="flex items-center gap-2 font-medium text-charcoal">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                                                <span data-i18n="barrier_lbl">Barrier Integrity</span>
+                                            </span>
+                                            <span class="font-mono font-semibold text-sage">88%</span>
+                                        </div>
+                                        <p class="text-[11px] text-charcoal/65 mt-1" data-i18n="barrier_note">Lipid ceramide balance resilient; low TEWL.</p>
+                                    </div>
+
+                                    <div class="p-3 rounded-2xl bg-alabasterDark/70 border border-hairline">
+                                        <div class="flex justify-between items-center text-xs">
+                                            <span class="flex items-center gap-2 font-medium text-charcoal">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                                                <span data-i18n="hydration_lbl">Cellular Hydration</span>
+                                            </span>
+                                            <span class="font-mono font-semibold text-terracotta">94%</span>
+                                        </div>
+                                        <p class="text-[11px] text-charcoal/65 mt-1" data-i18n="hydration_note">Optimal humectant retention across T-zone & cheeks.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs">
+                                <span class="text-charcoal/70" data-i18n="next_check">Next diagnostic check-in in 6 days</span>
+                                <a href="consultation.html" class="font-mono text-sage hover:text-terracotta transition-colors flex items-center gap-1">
+                                    <span data-i18n="new_consult_link">New 3-Step Check</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Row: Saved 3-Step Consultations Archive (with Photo & Voice Note Playback) -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7">
+                        <div class="flex flex-col items-start gap-3 pb-5 border-b border-hairline">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage" data-i18n="consult_archive_tag">3-Step Diagnostic Records</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mt-1" data-i18n="consult_archive_title">Saved Consultations & Voice Notes</h3>
+                            </div>
+                            <a href="consultation.html" class="px-4 py-2.5 rounded-full bg-sage text-alabaster hover:bg-terracotta transition-colors font-mono text-xs uppercase tracking-wider inline-flex items-center gap-2">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="btn_new_entry">Submit New Concern</span>
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 mt-5">
+                            <!-- Consultation Record 1: Photo Attachment -->
+                            <div class="p-4 rounded-2xl bg-alabasterDark/75 border border-hairline flex flex-col justify-between gap-4">
+                                <div class="flex items-start gap-3.5">
+                                    <!-- Simulated Macro Skin Scan Thumbnail -->
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sageLight via-alabaster to-terracotta/25 border border-sage/20 shrink-0 flex flex-col items-center justify-center text-sage">
+                                        <i data-lucide="scan-face" class="w-6 h-6"></i>
+                                        <span class="font-mono text-[9px] mt-1">SCAN 01</span>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-mono text-[11px] text-sage">28 NOV 2026</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-sageLight text-sage font-mono text-[10px]" data-i18n="status_reviewed">DERMATOLOGIST REVIEWED</span>
+                                        </div>
+                                        <h4 class="font-medium text-sm text-charcoal mt-1" data-i18n="rec1_title">T-Zone Shine & Cheek Dryness</h4>
+                                        <p class="text-xs text-charcoal/70 mt-1 line-clamp-2" data-i18n="rec1_desc">
+                                            Uploaded daylight cheek & forehead photos. Prescribed Polyglutamic Essence + Niacinamide 5%.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-3 border-t border-hairline text-[11px] font-mono">
+                                    <span class="text-charcoal/60 flex items-center gap-1.5">
+                                        <i data-lucide="image" class="w-3.5 h-3.5 text-terracotta"></i>
+                                        2 High-Res Scans Attached
+                                    </span>
+                                    <button onclick="switchProfileTab('consultations')" class="text-sage hover:text-terracotta underline" data-i18n="view_notes">View Notes</button>
+                                </div>
+                            </div>
+
+                            <!-- Consultation Record 2: Messenger-Style Voice Note -->
+                            <div class="p-4 rounded-2xl bg-alabasterDark/75 border border-hairline flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-mono text-[11px] text-sage">14 NOV 2026</span>
+                                        <span class="px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px]" data-i18n="voice_tag">VOICE CONSULTATION</span>
+                                    </div>
+                                    <h4 class="font-medium text-sm text-charcoal mt-1" data-i18n="rec2_title">Seasonal Sensitivity & Post-Sun Redness</h4>
+
+                                    <!-- Interactive Audio Waveform Player -->
+                                    <div id="voice-player-card" class="mt-3 px-3.5 py-2.5 rounded-full bg-white border border-sage/20 flex items-center gap-3">
+                                        <button onclick="toggleVoicePlayback()" id="voice-play-btn" class="w-8 h-8 rounded-full bg-sage text-alabaster hover:bg-terracotta transition-colors flex items-center justify-center shrink-0">
+                                            <i id="voice-play-icon" data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+                                        </button>
+                                        <div id="voice-waveform" class="flex-1 flex items-center gap-[3px] h-6">
+                                            <span class="w-1 h-2 bg-sage/60 rounded-full"></span>
+                                            <span class="w-1 h-4 bg-sage rounded-full"></span>
+                                            <span class="w-1 h-5 bg-terracotta rounded-full"></span>
+                                            <span class="w-1 h-3 bg-sage/70 rounded-full"></span>
+                                            <span class="w-1 h-6 bg-sage rounded-full"></span>
+                                            <span class="w-1 h-4 bg-terracotta/80 rounded-full"></span>
+                                            <span class="w-1 h-2 bg-sage/50 rounded-full"></span>
+                                            <span class="w-1 h-5 bg-sage rounded-full"></span>
+                                            <span class="w-1 h-3 bg-terracotta rounded-full"></span>
+                                            <span class="w-1 h-6 bg-sage rounded-full"></span>
+                                            <span class="w-1 h-4 bg-sage/75 rounded-full"></span>
+                                            <span class="w-1 h-2 bg-sage/50 rounded-full"></span>
+                                            <span class="w-1 h-5 bg-terracotta rounded-full"></span>
+                                            <span class="w-1 h-3 bg-sage rounded-full"></span>
+                                            <span class="w-1 h-4 bg-sage/65 rounded-full"></span>
+                                            <span class="w-1 h-2 bg-sage/45 rounded-full"></span>
+                                        </div>
+                                        <span id="voice-timer" class="font-mono text-[11px] text-charcoal/75 shrink-0">0:42</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-3 border-t border-hairline text-[11px] font-mono">
+                                    <span class="text-charcoal/60 flex items-center gap-1.5">
+                                        <i data-lucide="mic" class="w-3.5 h-3.5 text-sage"></i>
+                                        Bilingual Transcript Ready
+                                    </span>
+                                    <button onclick="switchProfileTab('consultations')" class="text-sage hover:text-terracotta underline" data-i18n="read_transcript">Read Transcript</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Interactive Daily AM / PM Regimen Checklist -->
+                        <div class="xl:col-span-4 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta" data-i18n="daily_ritual">Daily Ritual Tracker</span>
+                                    <span id="ritual-progress-badge" class="px-2.5 py-1 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px]">4 / 5 DONE</span>
+                                </div>
+                                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mt-2" data-i18n="active_regimen_title">Active AM / PM Regimen</h2>
+
+                                <!-- AM Section -->
+                                <div class="mt-4">
+                                    <p class="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 mb-2" data-i18n="am_phase">AM • Cellular Shield & Hydration</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-hairline hover:border-sage/40 cursor-pointer transition-all">
+                                            <span class="flex items-center gap-3">
+                                                <input type="checkbox" checked onchange="updateRitualProgress()" class="ritual-check w-4 h-4 accent-sage rounded" />
+                                                <span>
+                                                    <span class="block text-xs font-medium text-charcoal">Isotonic Amino Cleanser</span>
+                                                    <span class="block text-[10px] font-mono text-charcoal/55">pH 5.2 • Step 01</span>
+                                                </span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sageLight text-sage">AM</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-hairline hover:border-sage/40 cursor-pointer transition-all">
+                                            <span class="flex items-center gap-3">
+                                                <input type="checkbox" checked onchange="updateRitualProgress()" class="ritual-check w-4 h-4 accent-sage rounded" />
+                                                <span>
+                                                    <span class="block text-xs font-medium text-charcoal">Polyglutamic + Ectoin Essence</span>
+                                                    <span class="block text-[10px] font-mono text-charcoal/55">72h Moisture Lock • Step 02</span>
+                                                </span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sageLight text-sage">AM</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-hairline hover:border-sage/40 cursor-pointer transition-all">
+                                            <span class="flex items-center gap-3">
+                                                <input type="checkbox" checked onchange="updateRitualProgress()" class="ritual-check w-4 h-4 accent-sage rounded" />
+                                                <span>
+                                                    <span class="block text-xs font-medium text-charcoal">Ferulic Botanical Antioxidant Drops</span>
+                                                    <span class="block text-[10px] font-mono text-charcoal/55">UV Defense Boost • Step 03</span>
+                                                </span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sageLight text-sage">AM</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- PM Section -->
+                                <div class="mt-4">
+                                    <p class="font-mono text-[10px] uppercase tracking-widest text-charcoal/55 mb-2" data-i18n="pm_phase">PM • Lipid & Microbiome Recovery</p>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-hairline hover:border-sage/40 cursor-pointer transition-all">
+                                            <span class="flex items-center gap-3">
+                                                <input type="checkbox" checked onchange="updateRitualProgress()" class="ritual-check w-4 h-4 accent-terracotta rounded" />
+                                                <span>
+                                                    <span class="block text-xs font-medium text-charcoal">Bio-Ferment Niacinamide Serum</span>
+                                                    <span class="block text-[10px] font-mono text-charcoal/55">5% Niacinamide • Step 01</span>
+                                                </span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta">PM</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-hairline hover:border-sage/40 cursor-pointer transition-all">
+                                            <span class="flex items-center gap-3">
+                                                <input type="checkbox" onchange="updateRitualProgress()" class="ritual-check w-4 h-4 accent-terracotta rounded" />
+                                                <span>
+                                                    <span class="block text-xs font-medium text-charcoal">Ceramide NP Barrier Emulsion</span>
+                                                    <span class="block text-[10px] font-mono text-charcoal/55">3:1:1 Lipid Ratio • Step 02</span>
+                                                </span>
+                                            </span>
+                                            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-terracotta/15 text-terracotta">PM</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    <!-- Recent Formulation Orders -->
+                    <div class="xl:col-span-3 glass-card rounded-3xl p-5">
+                        <h3 class="font-serif text-2xl text-charcoal leading-tight" data-i18n="recent_orders">Recent Formulation Orders</h3>
+                        <div class="mt-4 space-y-3">
+                            <div class="p-3.5 rounded-2xl bg-white border border-hairline">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-sm font-semibold">#OR-88349</span>
+                                    <span class="font-mono text-sm font-semibold text-sage">$96</span>
+                                </div>
+                                <span class="block text-[11px] font-mono text-charcoal/50 mt-0.5">Nov 18, 2026</span>
+                                <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-sageLight text-sage font-mono text-[10px]">DELIVERED</span>
+                                <p class="text-xs text-charcoal/70 mt-2 pt-2 border-t border-hairline">Isotonic Amino Cleanser, Polyglutamic + Ectoin Essence</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white border border-hairline">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-sm font-semibold">#OR-87102</span>
+                                    <span class="font-mono text-sm font-semibold text-sage">$126</span>
+                                </div>
+                                <span class="block text-[11px] font-mono text-charcoal/50 mt-0.5">Oct 04, 2026</span>
+                                <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-sageLight text-sage font-mono text-[10px]">DELIVERED</span>
+                                <p class="text-xs text-charcoal/70 mt-2 pt-2 border-t border-hairline">Ceramide NP Barrier Emulsion, Bio-Ferment Niacinamide Serum</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="switchProfileTab('orders')" class="mt-4 w-full py-2.5 rounded-full border border-sage/25 hover:border-sage text-xs font-mono uppercase tracking-wider" data-i18n="view_all">View All</button>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 2: CONSULTATIONS & MEDIA ARCHIVE
+                ========================================================== -->
+                <div id="view-consultations" class="profile-view hidden space-y-6">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage">Clinical Timeline</span>
+                        <h2 class="font-serif text-3xl text-charcoal mt-1" data-i18n="tab_consultations">Consultations & Media</h2>
+                        <p class="text-xs text-charcoal/70 mt-1" data-i18n="consult_sub">All uploaded skin photographs, live camera captures, and voice notes submitted via the 3-Step Consultation tool.</p>
+
+                        <div class="mt-6 space-y-4">
+                            <div class="p-5 rounded-2xl bg-white border border-hairline space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono text-xs text-sage font-medium">#CNS-2026-1128 • Combination Skin • Age 32</span>
+                                    <span class="px-3 py-1 rounded-full bg-sageLight text-sage font-mono text-[10px]">COMPLETED</span>
+                                </div>
+                                <p class="text-sm text-charcoal font-medium">Concern: Mild dehydration around cheeks with midday T-zone oiliness.</p>
+                                <div class="p-3.5 rounded-xl bg-alabasterDark text-xs text-charcoal/80 leading-relaxed">
+                                    <strong class="font-mono text-sage uppercase block mb-1">Botanical Lab Response:</strong>
+                                    Avoid harsh foaming sulfates. Layer Polyglutamic + Ectoin Essence on damp skin morning and night, followed by 5% Bio-Ferment Niacinamide to regulate sebum viscosity without stripping barrier lipids.
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-white border border-hairline space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono text-xs text-terracotta font-medium">#CNS-2026-1114 • Voice Note (0:42)</span>
+                                    <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta font-mono text-[10px]">ARCHIVED</span>
+                                </div>
+                                <p class="text-sm text-charcoal font-medium">Voice Transcript: "My skin feels tight after washing in the morning, especially around my jawline..."</p>
+                                <div class="p-3.5 rounded-xl bg-alabasterDark text-xs text-charcoal/80 leading-relaxed">
+                                    <strong class="font-mono text-sage uppercase block mb-1">Botanical Lab Response:</strong>
+                                    Switched cleanser to Isotonic Amino Cleanser (pH 5.2) and added Ceramide NP Barrier Emulsion at night.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 3: SAVED REGIMEN
+                ========================================================== -->
+                <div id="view-regimen" class="profile-view hidden space-y-6">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage">Prescribed Protocol</span>
+                                <h2 class="font-serif text-3xl text-charcoal mt-1" data-i18n="tab_regimen">Saved Regimen</h2>
+                            </div>
+                            <a href="formulations.html" class="px-4 py-2.5 rounded-full bg-sage text-alabaster hover:bg-terracotta transition-colors font-mono text-xs uppercase tracking-wider">
+                                Explore Formulations
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                            <div class="p-5 rounded-2xl bg-white border border-hairline flex flex-col justify-between">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-sage">01 • Hydrate</span>
+                                    <h3 class="font-serif text-2xl text-charcoal mt-1">Polyglutamic + Ectoin Essence</h3>
+                                    <p class="text-xs text-charcoal/70 mt-1.5">Multi-weight humectant matrix clinically shown to boost stratum corneum moisture by +94%.</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-sm font-semibold text-charcoal">$54</span>
+                                    <button onclick="showProfileToast('Added Polyglutamic Essence to Regimen Bag')" class="px-3.5 py-1.5 rounded-full bg-sageLight text-sage hover:bg-sage hover:text-white transition-colors font-mono text-[11px]">
+                                        Reorder Bottle
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-white border border-hairline flex flex-col justify-between">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta">02 • Barrier Repair</span>
+                                    <h3 class="font-serif text-2xl text-charcoal mt-1">Ceramide NP Barrier Emulsion</h3>
+                                    <p class="text-xs text-charcoal/70 mt-1.5">Biomimetic 3:1:1 ceramide, cholesterol, and free fatty acid emulsion for overnight recovery.</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between">
+                                    <span class="font-mono text-sm font-semibold text-charcoal">$68</span>
+                                    <button onclick="showProfileToast('Added Ceramide NP Emulsion to Regimen Bag')" class="px-3.5 py-1.5 rounded-full bg-sageLight text-sage hover:bg-sage hover:text-white transition-colors font-mono text-[11px]">
+                                        Reorder Bottle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 4: FORMULATION ORDERS
+                ========================================================== -->
+                <div id="view-orders" class="profile-view hidden space-y-6">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage">Dispatch History</span>
+                        <h2 class="font-serif text-3xl text-charcoal mt-1" data-i18n="tab_orders">Formulation Orders</h2>
+
+                        <div class="mt-6 space-y-3">
+                            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="font-mono text-sm font-semibold text-charcoal">#OR-88349</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-sage font-mono text-[10px]">DELIVERED</span>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mt-1">Isotonic Amino Cleanser, Polyglutamic + Ectoin Essence (2 items)</p>
+                                    <span class="text-[11px] font-mono text-charcoal/50">Dispatched Nov 18, 2026</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="font-mono text-base font-semibold text-charcoal">$96</span>
+                                    <button onclick="showProfileToast('Downloading clinical invoice #OR-88349...')" class="px-3.5 py-2 rounded-full border border-sage/25 hover:border-sage text-xs font-mono">
+                                        Invoice
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="font-mono text-sm font-semibold text-charcoal">#OR-87102</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-sageLight text-sage font-mono text-[10px]">DELIVERED</span>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mt-1">Ceramide NP Barrier Emulsion, Bio-Ferment Niacinamide Serum (2 items)</p>
+                                    <span class="text-[11px] font-mono text-charcoal/50">Dispatched Oct 04, 2026</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <span class="font-mono text-base font-semibold text-charcoal">$126</span>
+                                    <button onclick="showProfileToast('Downloading clinical invoice #OR-87102...')" class="px-3.5 py-2 rounded-full border border-sage/25 hover:border-sage text-xs font-mono">
+                                        Invoice
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     TAB 5: ACCOUNT & SKIN SETTINGS (Live Updates Sidebar!)
+                ========================================================== -->
+                <div id="view-settings" class="profile-view hidden space-y-6">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-terracotta">Personalization</span>
+                        <h2 class="font-serif text-3xl text-charcoal mt-1" data-i18n="tab_settings">Account & Skin Settings</h2>
+
+                        <form onsubmit="saveProfileSettings(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-charcoal/70 mb-1.5" data-i18n="set_name">Full Name</label>
+                                <input id="input-full-name" type="text" value="Amina Rahman" required class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/25 focus:border-sage focus:outline-none text-sm" />
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-charcoal/70 mb-1.5" data-i18n="set_email">Email Address</label>
+                                <input id="input-email" type="email" value="amina.rahman@example.com" required class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/25 focus:border-sage focus:outline-none text-sm" />
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-charcoal/70 mb-1.5" data-i18n="set_age">Age</label>
+                                <input id="input-age" type="number" min="13" max="100" value="32" required class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/25 focus:border-sage focus:outline-none text-sm" />
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-charcoal/70 mb-1.5" data-i18n="set_gender">Gender</label>
+                                <select id="input-gender" class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/25 focus:border-sage focus:outline-none text-sm">
+                                    <option value="Female" selected>Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Non-Binary">Non-Binary</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-charcoal/70 mb-1.5" data-i18n="set_skin">Primary Skin Type</label>
+                                <select id="input-skin-type" class="w-full px-4 py-3 rounded-2xl bg-white border border-sage/25 focus:border-sage focus:outline-none text-sm">
+                                    <option value="Combination" selected>Combination (Oily T-Zone, Normal/Dry Cheeks)</option>
+                                    <option value="Oily">Oily (Excess Sebum & Visible Pores)</option>
+                                    <option value="Dry">Dry (Tightness & Lipid Deficiency)</option>
+                                    <option value="Sensitive">Sensitive / Reactive Barrier</option>
+                                    <option value="Normal">Balanced / Normal</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-2 pt-2 flex items-center justify-end gap-3">
+                                <button type="submit" class="px-6 py-3 rounded-full bg-sage text-alabaster hover:bg-terracotta transition-colors font-mono text-xs uppercase tracking-wider">
+                                    <span data-i18n="btn_save_profile">Save Skin Profile</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white text-charcoal px-5 py-3 rounded-full shadow-xl border border-sage/25 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span id="toast-text" class="font-mono text-xs">Updated</span>
+        </div>
+    </div>
+
+    <script>
+        let profileLang = 'en';
+        let isVoicePlaying = false;
+        let voiceInterval = null;
+        let voiceSeconds = 42;
+
+        const profileDict = {
+            en: {
+                back_home: 'Back to Home',
+                nav_member_portal: 'Member Skin Portal',
+                skin_snapshot: 'Skin Profile',
+                edit_btn: 'Edit',
+                lbl_age_gender: 'Age / Gender',
+                lbl_skin_type: 'Skin Type',
+                tab_overview: 'Skin Overview',
+                tab_consultations: 'Consultations & Media',
+                tab_regimen: 'Saved Regimen',
+                tab_orders: 'Formulation Orders',
+                tab_settings: 'Account & Skin Settings',
+                btn_signout: 'Sign Out',
+                bio_telemetry: 'Bio-Telemetry Index',
+                updated_today: 'UPDATED TODAY',
+                score_title: 'Skin Barrier & Hydration Score',
+                barrier_lbl: 'Barrier Integrity',
+                barrier_note: 'Lipid ceramide balance resilient; low TEWL.',
+                hydration_lbl: 'Cellular Hydration',
+                hydration_note: 'Optimal humectant retention across T-zone & cheeks.',
+                next_check: 'Next diagnostic check-in in 6 days',
+                new_consult_link: 'New 3-Step Check',
+                daily_ritual: 'Daily Ritual Tracker',
+                active_regimen_title: 'Active AM / PM Regimen',
+                am_phase: 'AM • Cellular Shield & Hydration',
+                pm_phase: 'PM • Lipid & Microbiome Recovery',
+                consult_archive_tag: '3-Step Diagnostic Records',
+                consult_archive_title: 'Saved Consultations & Voice Notes',
+                btn_new_entry: 'Submit New Concern',
+                status_reviewed: 'DERMATOLOGIST REVIEWED',
+                rec1_title: 'T-Zone Shine & Cheek Dryness',
+                rec1_desc: 'Uploaded daylight cheek & forehead photos. Prescribed Polyglutamic Essence + Niacinamide 5%.',
+                view_notes: 'View Notes',
+                voice_tag: 'VOICE CONSULTATION',
+                rec2_title: 'Seasonal Sensitivity & Post-Sun Redness',
+                read_transcript: 'Read Transcript',
+                consult_sub: 'All uploaded skin photographs, live camera captures, and voice notes submitted via the 3-Step Consultation tool.',
+                set_name: 'Full Name',
+                set_email: 'Email Address',
+                set_age: 'Age',
+                set_gender: 'Gender',
+                set_skin: 'Primary Skin Type',
+                btn_save_profile: 'Save Skin Profile',
+                recent_orders: 'Recent Formulation Orders',
+                view_all: 'View All'
+            },
+            bn: {
+                back_home: 'হোম পেজে ফিরুন',
+                nav_member_portal: 'মেম্বার স্কিন পোর্টাল',
+                skin_snapshot: 'ত্বকের প্রোফাইল',
+                edit_btn: 'সম্পাদনা',
+                lbl_age_gender: 'বয়স / লিঙ্গ',
+                lbl_skin_type: 'ত্বকের ধরন',
+                tab_overview: 'ত্বকের সারসংক্ষেপ',
+                tab_consultations: 'পরামর্শ ও মিডিয়া',
+                tab_regimen: 'সংরক্ষিত রেজিমেন',
+                tab_orders: 'ফর্মুলেশন অর্ডার',
+                tab_settings: 'অ্যাকাউন্ট ও ত্বকের সেটিংস',
+                btn_signout: 'সাইন আউট',
+                bio_telemetry: 'বায়ো-টেলিমেট্রি সূচক',
+                updated_today: 'আজ আপডেট করা হয়েছে',
+                score_title: 'স্কিন ব্যারিয়ার ও হাইড্রেশন স্কোর',
+                barrier_lbl: 'ব্যারিয়ার সুরক্ষা',
+                barrier_note: 'লিপিড সিরামাইড ভারসাম্য সুদৃঢ় এবং আর্দ্রতা সুরক্ষিত।',
+                hydration_lbl: 'সেলুলার হাইড্রেশন',
+                hydration_note: 'টি-জোন এবং গালে আর্দ্রতা ধরে রাখার ক্ষমতা চমৎকার।',
+                next_check: 'পরবর্তী ডায়াগনস্টিক চেক-ইন ৬ দিন পর',
+                new_consult_link: 'নতুন ৩-ধাপ পরীক্ষা',
+                daily_ritual: 'দৈনিক রুটিন ট্র্যাকার',
+                active_regimen_title: 'সক্রিয় সকাল / রাতের রেজিমেন',
+                am_phase: 'সকাল (AM) • সেলুলার সুরক্ষা ও হাইড্রেশন',
+                pm_phase: 'রাত (PM) • লিপিড ও মাইক্রোবায়োম পুনরুদ্ধার',
+                consult_archive_tag: '৩-ধাপ ডায়াগনস্টিক রেকর্ড',
+                consult_archive_title: 'সংরক্ষিত পরামর্শ ও ভয়েস নোট',
+                btn_new_entry: 'নতুন সমস্যা জমা দিন',
+                status_reviewed: 'ডার্মাটোলজিস্ট পর্যালোচিত',
+                rec1_title: 'টি-জোন তৈলাক্ততা ও গালের শুষ্কতা',
+                rec1_desc: 'দিনের আলোতে তোলা ছবি আপলোড করা হয়েছে। পলিগ্লুটামিক এসেন্স ও নিয়াসিনামাইড ৫% নির্ধারিত।',
+                view_notes: 'নোট দেখুন',
+                voice_tag: 'ভয়েস পরামর্শ',
+                rec2_title: 'মৌসুমী সংবেদনশীলতা ও রোদে লালচে ভাব',
+                read_transcript: 'ট্রান্সক্রিপ্ট পড়ুন',
+                consult_sub: '৩-ধাপ পরামর্শ টুলের মাধ্যমে জমা দেওয়া সকল ত্বকের ছবি এবং ভয়েস নোট।',
+                set_name: 'পূর্ণ নাম',
+                set_email: 'ইমেইল ঠিকানা',
+                set_age: 'বয়স',
+                set_gender: 'লিঙ্গ',
+                set_skin: 'ত্বকের প্রধান ধরন',
+                btn_save_profile: 'প্রোফাইল সংরক্ষণ করুন',
+                recent_orders: 'সাম্প্রতিক অর্ডার',
+                view_all: 'সব দেখুন'
+            }
+        };
+
+        function toggleProfileLang() {
+            profileLang = profileLang === 'en' ? 'bn' : 'en';
+            document.documentElement.lang = profileLang;
+            document.getElementById('lang-label').textContent = profileLang === 'en' ? 'EN / বাংলা' : 'বাংলা / EN';
+            const dict = profileDict[profileLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            showProfileToast(profileLang === 'bn' ? 'ভাষা বাংলায় পরিবর্তিত হয়েছে' : 'Language switched to English');
+        }
+
+        function switchProfileTab(tabName) {
+            document.querySelectorAll('.profile-view').forEach(view => view.classList.add('hidden'));
+            const activeView = document.getElementById(`view-${tabName}`);
+            if (activeView) activeView.classList.remove('hidden');
+
+            document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sage', 'text-alabaster');
+                btn.classList.add('text-charcoal/80', 'hover:bg-sageLight/60');
+            });
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-sage', 'text-alabaster');
+                activeBtn.classList.remove('text-charcoal/80', 'hover:bg-sageLight/60');
+            }
+        }
+
+        function updateRitualProgress() {
+            const checks = document.querySelectorAll('.ritual-check');
+            const total = checks.length;
+            const done = Array.from(checks).filter(c => c.checked).length;
+            document.getElementById('ritual-progress-badge').textContent = `${done} / ${total} DONE`;
+            if (done === total) {
+                showProfileToast(profileLang === 'bn' ? 'আজকের সম্পূর্ণ স্কিনকেয়ার রুটিন সম্পন্ন হয়েছে!' : 'Daily AM/PM cellular regimen completed!');
+            }
+        }
+
+        function toggleVoicePlayback() {
+            const waveform = document.getElementById('voice-waveform');
+            const icon = document.getElementById('voice-play-icon');
+            const timer = document.getElementById('voice-timer');
+
+            isVoicePlaying = !isVoicePlaying;
+            if (isVoicePlaying) {
+                waveform.classList.add('wave-playing');
+                icon.setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+                voiceInterval = setInterval(() => {
+                    voiceSeconds--;
+                    if (voiceSeconds <= 0) {
+                        voiceSeconds = 42;
+                        toggleVoicePlayback();
+                        return;
+                    }
+                    timer.textContent = `0:${voiceSeconds < 10 ? '0' : ''}${voiceSeconds}`;
+                }, 1000);
+            } else {
+                waveform.classList.remove('wave-playing');
+                icon.setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+                clearInterval(voiceInterval);
+                timer.textContent = `0:${voiceSeconds < 10 ? '0' : ''}${voiceSeconds}`;
+            }
+        }
+
+        function handleAvatarChange(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('profile-avatar-img').src = e.target.result;
+                showProfileToast(profileLang === 'bn' ? 'প্রোফাইল ছবি আপডেট হয়েছে' : 'Profile photo updated');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const USER_KEY = 'dermaDemoUser'; // set by assets/js/auth.js
+
+        function storeDemoUser(user) {
+            try {
+                if (user) sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+                else sessionStorage.removeItem(USER_KEY);
+            } catch (err) {}
+        }
+
+        function showUserIdentity(name, email) {
+            document.getElementById('sidebar-name').textContent = name;
+            document.getElementById('nav-user-name').textContent = name;
+            document.getElementById('nav-avatar-initial').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('sidebar-email').textContent = email;
+        }
+
+        function loadDemoUser() {
+            let user = null;
+            try {
+                user = JSON.parse(sessionStorage.getItem(USER_KEY));
+            } catch (err) {}
+            if (!user || !user.name) return; // not logged in: keep the sample member
+            showUserIdentity(user.name, user.email);
+            document.getElementById('input-full-name').value = user.name;
+            document.getElementById('input-email').value = user.email;
+        }
+
+        function saveProfileSettings(e) {
+            e.preventDefault();
+            const name = document.getElementById('input-full-name').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const age = document.getElementById('input-age').value.trim();
+            const gender = document.getElementById('input-gender').value;
+            const skin = document.getElementById('input-skin-type').value;
+
+            if (!name) return;
+            showUserIdentity(name, email);
+            storeDemoUser({ name, email });
+            document.getElementById('snap-age-gender').textContent = `${age} • ${gender}`;
+            document.getElementById('snap-skin-type').textContent = skin;
+
+            showProfileToast(profileLang === 'bn' ? 'আপনার ত্বকের প্রোফাইল সংরক্ষিত হয়েছে' : 'Skin profile saved successfully');
+            switchProfileTab('overview');
+        }
+
+        function handleSignOutToast() {
+            storeDemoUser(null);
+            showProfileToast(profileLang === 'bn' ? 'সাইন আউট সম্পন্ন হয়েছে' : 'Signed out');
+        }
+
+        function showProfileToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = msg;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        loadDemoUser();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

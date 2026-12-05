@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find your skin type and get a simple routine in 3 quick questions. English and Bangla.">
+<meta name="theme-color" content="#9c8257">
+<title>3-Step Consultation — SafeLayer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=Hind+Siliguri:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body class="page-consultation">
+<a class="skip" href="#main" data-i18n="skip_main">Skip to content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div class="announce"><div class="wrap"><span data-i18n="announce">Free 3-step skin check • English & বাংলা</span>
+  <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch language"><span data-icon="languages"></span><span id="lang-label">বাংলা</span></button>
+</div></div>
+<header class="topbar">
+  <nav class="wrap nav">
+    <div class="nav-side"><button type="button" class="icon-btn menu-btn" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span data-icon="menu"></span></button>
+      <div class="nav-links"><a href="index.html"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html" class="is-current" aria-current="page"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a></div></div>
+    <a href="index.html" class="logo">SAFE<em>LAYER</em></a>
+    <div class="nav-side end"><div class="nav-links"><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html"><span data-i18n="nav_download">Download</span></a></div>
+      <div class="nav-actions"><div id="auth-nav-container"></div>
+      <button type="button" class="pill pill-bag" onclick="toggleBagDrawer()" aria-label="Open your routine bag"><span data-icon="bag"></span><span id="bag-count">0</span></button></div></div>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu wrap" hidden><a href="index.html"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html" class="is-current" aria-current="page"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html"><span data-i18n="nav_download_full">Download App & Guides</span></a></div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap page-hero-in">
+  <div><span data-i18n="consult_kicker" class="kicker">01 // PERSONALIZED DERMATOLOGY INTAKE</span><h1 data-i18n="consult_title">Three Questions for Your <span class="italic text-sage">Bespoke</span> Protocol</h1><p data-i18n="consult_desc">Share your age, gender, skin type, and describe your concern via text, photo upload, live camera, or a quick voice message.</p><ul class="perks">
+        <li><span data-icon="clock"></span><span data-i18n="perk_time">About 1 minute</span></li>
+        <li><span data-icon="camera"></span><span data-i18n="perk_media">Photo and voice optional</span></li>
+        <li><span data-icon="lock"></span><span data-i18n="perk_private">Nothing is uploaded</span></li>
+      </ul></div>
+  <div class="page-art" aria-hidden="true"><div class="group left" aria-hidden="true"><img src="assets/img/hero-left.webp" alt="" width="900" height="1200"></div><div class="group right" aria-hidden="true"><img src="assets/img/hero-right.webp" alt="" width="900" height="1200"></div></div>
+</div></section>
+<section id="consultation-section" class="section check">
+  <div class="wrap narrow">
+    <div class="cats"><h2 data-i18n="quick_title" class="cat-title">Already know your skin type? Tap it:</h2><div class="quick-row"><button type="button" class="chip-type t-oily" onclick="startWithType('oily')"><span data-icon="droplets"></span><span data-i18n="stype_oily">Oily</span></button>
+<button type="button" class="chip-type t-dry" onclick="startWithType('dry')"><span data-icon="sun"></span><span data-i18n="stype_dry">Dry</span></button>
+<button type="button" class="chip-type t-combination" onclick="startWithType('combination')"><span data-icon="layers"></span><span data-i18n="stype_combination">Combination</span></button>
+<button type="button" class="chip-type t-sensitive" onclick="startWithType('sensitive')"><span data-icon="feather"></span><span data-i18n="stype_sensitive">Sensitive</span></button>
+<button type="button" class="chip-type t-normal" onclick="startWithType('normal')"><span data-icon="leaf"></span><span data-i18n="stype_normal">Normal</span></button>
+</div></div>
+    <div class="pills">
+        <button type="button" onclick="openGuide(1)"><b>01 // Sebum &amp; Shine</b><span data-i18n="pill_oily_dry">Oily vs. Dry Indicators</span></button>
+        <button type="button" onclick="openGuide(2)"><b>02 // Barrier &amp; Zones</b><span data-i18n="pill_combo_sens">Combination & Sensitive</span></button>
+      </div>
+
+    <form id="skin-consultation-form" class="wizard" onsubmit="submitConsultation(event)" novalidate>
+      <ol class="steps">
+        <li><button type="button" class="step-tab" onclick="goToStep(1)"><b>1</b><span data-i18n="step_1">About you</span></button></li>
+        <li><button type="button" class="step-tab" onclick="goToStep(2)"><b>2</b><span data-i18n="step_2">Skin type</span></button></li>
+        <li><button type="button" class="step-tab" onclick="goToStep(3)"><b>3</b><span data-i18n="step_3">Concerns</span></button></li>
+      </ol>
+      <div class="meter" aria-hidden="true"><i id="step-meter"></i></div>
+
+      <fieldset class="panel" data-step="1">
+        <legend data-i18n="q1_title">What is your age & gender?</legend>
+        <h4 data-i18n="q1_age_label" class="age-label">Your Age (Years)</h4>
+        <div class="age">
+          <button type="button" class="round" onclick="nudgeAge(-1)" aria-label="Younger"><span data-icon="minus"></span></button>
+          <div class="age-value"><input type="number" id="age-input" min="13" max="100" value="26" inputmode="numeric" oninput="syncAgeFromInput(this.value)" onchange="setAge(this.value)" aria-label="Age in years"><span data-i18n="q1_yrs">YRS</span></div>
+          <button type="button" class="round" onclick="nudgeAge(1)" aria-label="Older"><span data-icon="plus"></span></button>
+        </div>
+        <input type="range" id="age-slider" class="range" min="13" max="90" value="26" oninput="setAge(this.value)" aria-label="Age slider">
+        <div class="ranges">
+          <button type="button" onclick="setAge(19)">18–24</button>
+          <button type="button" onclick="setAge(29)">25–34</button>
+          <button type="button" onclick="setAge(40)">35–44</button>
+          <button type="button" onclick="setAge(52)">45+</button>
+        </div>
+        <h4 data-i18n="q1_gender_label">Select Gender</h4>
+        <div class="segments">
+          <label class="chip"><input type="radio" name="gender" value="female" checked><span data-i18n="gender_female">Female</span></label>
+          <label class="chip"><input type="radio" name="gender" value="male"><span data-i18n="gender_male">Male</span></label>
+          <label class="chip"><input type="radio" name="gender" value="other"><span data-i18n="gender_other">Non-binary / Other</span></label>
+        </div>
+        <p data-i18n="q1_gender_note" class="note">Helps calibrate hormonal sebum density & dermal thickness metrics.</p>
+      </fieldset>
+
+      <fieldset class="panel" data-step="2" hidden>
+        <legend data-i18n="q2_title">What is your skin type?</legend>
+        <button type="button" class="guide-link" onclick="watchGuide()"><span data-icon="play"></span><span data-i18n="q2_helper">Not sure? Watch the guide above</span></button>
+        <div class="type-grid"><label class="type-card t-oily">
+    <input type="radio" name="skinType" value="oily">
+    <span class="type-body"><span class="type-icon"><span data-icon="droplets"></span></span>
+    <span class="type-text"><strong data-i18n="stype_oily">Oily</strong><small data-i18n="stype_oily_desc">All-over shine, enlarged pores, prone to congestion.</small><span class="type-tag">High Sebum</span></span>
+    <span class="tick"><span data-icon="check"></span></span></span>
+</label>
+<label class="type-card t-dry">
+    <input type="radio" name="skinType" value="dry">
+    <span class="type-body"><span class="type-icon"><span data-icon="sun"></span></span>
+    <span class="type-text"><strong data-i18n="stype_dry">Dry</strong><small data-i18n="stype_dry_desc">Feels tight after washing, flaky patches, dull texture.</small><span class="type-tag">Low Lipid</span></span>
+    <span class="tick"><span data-icon="check"></span></span></span>
+</label>
+<label class="type-card t-combination">
+    <input type="radio" name="skinType" value="combination" checked>
+    <span class="type-body"><span class="type-icon"><span data-icon="layers"></span></span>
+    <span class="type-text"><strong data-i18n="stype_combination">Combination</strong><small data-i18n="stype_combination_desc">Oily T-zone (forehead & nose) with normal or dry cheeks.</small><span class="type-tag">Dual Zone ✓</span></span>
+    <span class="tick"><span data-icon="check"></span></span></span>
+</label>
+<label class="type-card t-sensitive">
+    <input type="radio" name="skinType" value="sensitive">
+    <span class="type-body"><span class="type-icon"><span data-icon="feather"></span></span>
+    <span class="type-text"><strong data-i18n="stype_sensitive">Sensitive</strong><small data-i18n="stype_sensitive_desc">Easily flushed, stings with active products, reactive barrier.</small><span class="type-tag">Reactive</span></span>
+    <span class="tick"><span data-icon="check"></span></span></span>
+</label>
+<label class="type-card t-normal">
+    <input type="radio" name="skinType" value="normal">
+    <span class="type-body"><span class="type-icon"><span data-icon="leaf"></span></span>
+    <span class="type-text"><strong data-i18n="stype_normal">Normal</strong><small data-i18n="stype_normal_desc">Balanced oil & hydration, smooth texture, minimal sensitivity.</small><span class="type-tag">Equilibrium</span></span>
+    <span class="tick"><span data-icon="check"></span></span></span>
+</label>
+</div>
+        <details class="help">
+          <summary><span data-icon="help"></span><span data-i18n="test_title">Not sure? Try this simple test</span></summary>
+          <ol>
+            <li data-i18n="test_1">Wash your face with a gentle cleanser and pat dry.</li>
+            <li data-i18n="test_2">Wait 30 minutes. Do not apply anything.</li>
+            <li data-i18n="test_3">Look and feel: where is it shiny, tight or red?</li>
+          </ol>
+          <button type="button" class="btn btn-outline btn-sm" onclick="watchGuide()"><span data-icon="play"></span><span data-i18n="hero_cta_video">Watch Guide</span></button>
+        </details>
+      </fieldset>
+
+      <fieldset class="panel" data-step="3" hidden>
+        <legend data-i18n="q3_title">What is your skin concern?</legend>
+        <p data-i18n="q3_hint" class="hint">Choose as many as you like. Everything on this step is optional.</p>
+        <div class="chips"><label class="chip"><input type="checkbox" name="concern" value="acne"><span data-i18n="tag_acne">Acne & Breakouts</span></label>
+<label class="chip"><input type="checkbox" name="concern" value="spots"><span data-i18n="tag_spots">Dark Spots & Melasma</span></label>
+<label class="chip"><input type="checkbox" name="concern" value="lines"><span data-i18n="tag_lines">Fine Lines & Aging</span></label>
+<label class="chip"><input type="checkbox" name="concern" value="redness"><span data-i18n="tag_redness">Redness & Rosacea</span></label>
+<label class="chip"><input type="checkbox" name="concern" value="dull"><span data-i18n="tag_dull">Dehydration & Dullness</span></label>
+<label class="chip"><input type="checkbox" name="concern" value="barrier"><span data-i18n="tag_barrier">Damaged Skin Barrier</span></label>
+</div>
+        <textarea id="concern-textarea" rows="3" data-i18n-placeholder="q3_placeholder" placeholder="Anything else? For example: my cheeks sting after face wash." aria-label="Describe your concern"></textarea>
+        <h4 data-i18n="q3_multimodal_label">Optional Visual & Audio Attachments for Accurate Assessment</h4>
+        <div class="attach">
+          <button type="button" class="attach-btn" onclick="document.getElementById('concern-file-input').click()"><span data-icon="upload"></span><span data-i18n="btn_upload">Upload Image / File</span><small data-i18n="btn_upload_sub">JPG, PNG, PDF report</small></button>
+          <button type="button" class="attach-btn" onclick="openCameraModal()"><span data-icon="camera"></span><span data-i18n="btn_camera">Take Skin Photo</span><small data-i18n="btn_camera_sub">Use live camera</small></button>
+          <button type="button" class="attach-btn" id="voice-record-btn" onclick="toggleVoiceRecording()"><span data-icon="mic"></span><span data-i18n="btn_voice">Record Voice Note</span><small data-i18n="btn_voice_sub">Tap to speak like Messenger</small></button>
+          <input type="file" id="concern-file-input" accept="image/*,.pdf,.doc,.docx" onchange="handleFileUpload(event)" hidden>
+        </div>
+        <div id="voice-recording-bar" class="recording" hidden>
+          <span class="dot"></span><span id="voice-timer">00:00</span>
+          <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="stopVoiceRecording()"><span data-i18n="voice_done">Done</span></button>
+        </div>
+        <div id="attachments-preview-tray" class="tray"></div>
+        <p data-i18n="consult_privacy" class="intake">Encrypted clinical intake • Instant formulation match</p>
+        <p class="privacy"><span data-icon="lock"></span><span data-i18n="demo_note">Demo site: your answers and files stay in your browser.</span></p>
+      </fieldset>
+
+      <p id="step-error" class="error" role="alert" hidden></p>
+      <div class="wizard-foot">
+        <button type="button" class="btn btn-outline" id="back-btn" onclick="goToStep(currentStep - 1)"><span data-icon="arrowLeft"></span><span data-i18n="btn_back">Back</span></button>
+        <button type="button" class="btn btn-dark" id="next-btn" onclick="goToStep(currentStep + 1)"><span data-i18n="btn_next">Next</span><span data-icon="arrowRight"></span></button>
+        <button type="submit" class="btn btn-primary" id="submit-btn"><span data-icon="sparkles"></span><span data-i18n="consult_submit">Generate My Skin Protocol</span></button>
+      </div>
+    </form>
+
+    <div id="consultation-result-card" class="result" hidden tabindex="-1">
+      <span data-i18n="result_badge" class="kicker">CLINICAL ASSESSMENT COMPLETE</span>
+      <h3 id="result-headline"></h3>
+      <div id="result-meta" class="meta"></div>
+      <p id="result-summary-text"></p>
+      <div id="result-products-grid" class="routine"></div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="addRoutineToBag()"><span data-icon="bag"></span><span data-i18n="result_add_all">Add both to my bag</span></button>
+        <button type="button" class="btn btn-outline" onclick="restartConsultation()"><span data-icon="refresh"></span><span data-i18n="result_restart">Start again</span></button>
+      </div>
+      <p data-i18n="disclaimer" class="fine">This is a prototype and not medical advice. For ongoing skin problems, see a dermatologist.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand"><i></i>SAFELAYER LABORATORIES</span>
+    <p data-i18n="disclaimer">This is a prototype and not medical advice. For ongoing skin problems, see a dermatologist.</p>
+    <p data-i18n="footer_copy">© 2026 SAFELAYER. DHAKA • ZURICH • KYOTO.</p>
+  </div>
+</footer>
+
+<dialog id="auth-modal" class="modal">
+  <div class="dialog-head"><span class="dialog-id">SAFELAYER ID</span><button type="button" class="icon-btn" onclick="closeAuthModal()" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="tabs">
+    <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" data-i18n="auth_login_tab">Log in</button>
+    <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" data-i18n="auth_signup_tab">Sign up</button>
+  </div>
+  <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+    <label id="auth-name-field" hidden><span data-i18n="auth_name_label">Full Name</span><input type="text" id="auth-name" autocomplete="name" placeholder="e.g., Ayesha Rahman"></label>
+    <label><span data-i18n="auth_email_label">Email Address</span><input type="email" id="auth-email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label><span data-i18n="auth_pass_label">Password</span><span class="pass"><input type="password" id="auth-password" required placeholder="••••••••"><button type="button" onclick="togglePassword(this)" data-i18n="auth_show">Show</button></span></label>
+    <p data-i18n="auth_demo" class="fine">Demo login only. Please do not use a real password.</p>
+    <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Log in</button>
+  </form>
+</dialog>
+<dialog id="camera-modal" class="modal">
+  <div class="dialog-head"><h3 data-i18n="cam_modal_title">Live Skin Camera Capture</h3><button type="button" class="icon-btn" onclick="closeCameraModal()" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="cam"><video id="camera-video-stream" autoplay playsinline muted></video><canvas id="camera-capture-canvas" hidden></canvas><span></span></div>
+  <div class="actions">
+    <button type="button" class="btn btn-outline" onclick="closeCameraModal()" data-i18n="cam_cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" onclick="snapCameraPhoto()"><span data-icon="camera"></span><span data-i18n="cam_snap">Capture Skin Photo</span></button>
+  </div>
+</dialog>
+<input type="file" id="camera-fallback-input" accept="image/*" capture="environment" onchange="handleCameraFallbackFile(event)" hidden>
+<dialog id="video-modal" class="modal video-modal">
+  <div class="dialog-head"><h3 data-i18n="nav_video">Skin Type Guide</h3><button type="button" class="icon-btn" onclick="closeDialog('video-modal')" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="video-card" id="video-card">
+      <div class="video-head"><strong data-i18n="video_header">CLINICAL FILM // HOW TO DETERMINE YOUR SKIN TYPE</strong><span id="video-time-display">00:00 / 00:40</span></div>
+      <div class="screen">
+        <canvas id="skin-explainer-canvas" aria-label="Animated skin type guide" role="img"></canvas>
+        <button type="button" id="video-center-play" class="center-play" onclick="toggleVideoPlay()" aria-label="Play the guide"><span><span data-icon="play"></span></span></button>
+      </div>
+      <p id="video-subtitle-text" class="subtitle">Step 1: Wash your face with a gentle cleanser and wait 30 minutes without applying any products.</p>
+      <div class="controls">
+        <button type="button" class="icon-btn" id="video-play-btn" onclick="toggleVideoPlay()" aria-label="Play or pause"><span data-icon="play"></span></button>
+        <input type="range" id="video-seek" class="range" min="0" max="40" step="0.1" value="0" oninput="seekVideo(this.value)" aria-label="Video position">
+        <button type="button" class="icon-btn" id="video-audio-btn" onclick="toggleVideoAudio()" aria-label="Sound on or off"><span data-icon="volume"></span></button>
+      </div>
+      <div class="chapters"><button type="button" class="chap video-chap-btn is-active" onclick="jumpToChapter(0)"><b>01 // 0:00</b><span data-i18n="chap_1">Wash & Wait Test</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(1)"><b>02 // 0:10</b><span data-i18n="chap_2">Oily vs. Dry Signs</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(2)"><b>03 // 0:20</b><span data-i18n="chap_3">Combination T-Zone</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(3)"><b>04 // 0:30</b><span data-i18n="chap_4">Sensitive & Normal</span></button>
+</div>
+    </div>
+</dialog>
+<dialog id="bag-drawer" class="drawer">
+  <div class="drawer-in">
+    <div class="dialog-head"><h3 data-i18n="bag_title">Your Daily Regimen</h3><button type="button" class="icon-btn" onclick="toggleBagDrawer()" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div id="bag-items"></div>
+    <div class="drawer-foot">
+      <div class="total"><span data-i18n="bag_total">TOTAL</span><strong id="bag-total">$0</strong></div>
+      <button type="button" id="checkout-btn" class="btn btn-primary btn-block" onclick="reserveRoutine()" data-i18n="bag_checkout">Reserve (demo)</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast-banner" role="status" aria-live="polite"><span id="toast-text"></span></div>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/i18n/en.js"></script>
+<script src="assets/js/i18n/bn.js"></script>
+<script src="assets/js/i18n/i18n.js"></script>
+<script src="assets/js/data/video-chapters.js"></script>
+<script src="assets/js/data/formulations.js"></script>
+<script src="assets/js/data/guides.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/media.js"></script>
+<script src="assets/js/consultation.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find your skin type and get a simple routine in 3 quick questions. English and Bangla.">
+<meta name="theme-color" content="#9c8257">
+<title>SafeLayer — Cellular Botanical Formulations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=Hind+Siliguri:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css">
+<script>
+// Old one-page links (index.html#formulations and so on) now open the matching page
+const moved = { '#consultation-section': 'consultation.html', '#formulations': 'formulations.html', '#download-section': 'download.html' };
+if (moved[location.hash]) location.replace(moved[location.hash]);
+</script>
+</head>
+<body class="page-index">
+<a class="skip" href="#main" data-i18n="skip_main">Skip to content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div class="announce"><div class="wrap"><span data-i18n="announce">Free 3-step skin check • English & বাংলা</span>
+  <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch language"><span data-icon="languages"></span><span id="lang-label">বাংলা</span></button>
+</div></div>
+<header class="topbar">
+  <nav class="wrap nav">
+    <div class="nav-side"><button type="button" class="icon-btn menu-btn" id="menu-btn" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span data-icon="menu"></span></button>
+      <div class="nav-links"><a href="index.html" class="is-current" aria-current="page"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a></div></div>
+    <a href="index.html" class="logo">SAFE<em>LAYER</em></a>
+    <div class="nav-side end"><div class="nav-links"><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html"><span data-i18n="nav_download">Download</span></a></div>
+      <div class="nav-actions"><div id="auth-nav-container"></div>
+      <button type="button" class="pill pill-bag" onclick="toggleBagDrawer()" aria-label="Open your routine bag"><span data-icon="bag"></span><span id="bag-count">0</span></button></div></div>
+  </nav>
+  <div id="mobile-menu" class="mobile-menu wrap" hidden><a href="index.html" class="is-current" aria-current="page"><span data-i18n="nav_video">Skin Type Guide</span></a><a href="consultation.html"><span data-i18n="nav_diagnostic">3-Step Consultation</span></a><a href="formulations.html"><span data-i18n="nav_formulations">Formulations</span></a><a href="download.html"><span data-i18n="nav_download_full">Download App & Guides</span></a></div>
+</header>
+<main id="main">
+<section id="skin-video-section" class="hero">
+  <div class="giant" aria-hidden="true">
+  <svg class="wide" viewBox="0 0 1000 99"><text x="130" y="96" textLength="740" lengthAdjust="spacing">SAFE<tspan>LAYER</tspan></text></svg>
+  <svg class="tall" viewBox="0 0 600 100"><text x="0" y="92" textLength="600" lengthAdjust="spacingAndGlyphs">SAFE<tspan>LAYER</tspan></text></svg>
+</div>
+  <div class="stage">
+    <div class="group left" aria-hidden="true"><img src="assets/img/hero-left.webp" alt="" width="900" height="1200"></div>
+    <div class="cinema">
+      <button type="button" class="arrow prev" onclick="stepChapter(-1)" aria-label="Previous chapter"><span data-icon="arrowLeft"></span></button>
+      <div class="video-card" id="video-card">
+      <div class="video-head"><strong data-i18n="video_header">CLINICAL FILM // HOW TO DETERMINE YOUR SKIN TYPE</strong><span id="video-time-display">00:00 / 00:40</span></div>
+      <div class="screen">
+        <canvas id="skin-explainer-canvas" aria-label="Animated skin type guide" role="img"></canvas>
+        <button type="button" id="video-center-play" class="center-play" onclick="toggleVideoPlay()" aria-label="Play the guide"><span><span data-icon="play"></span></span></button>
+      </div>
+      <p id="video-subtitle-text" class="subtitle">Step 1: Wash your face with a gentle cleanser and wait 30 minutes without applying any products.</p>
+      <div class="controls">
+        <button type="button" class="icon-btn" id="video-play-btn" onclick="toggleVideoPlay()" aria-label="Play or pause"><span data-icon="play"></span></button>
+        <input type="range" id="video-seek" class="range" min="0" max="40" step="0.1" value="0" oninput="seekVideo(this.value)" aria-label="Video position">
+        <button type="button" class="icon-btn" id="video-audio-btn" onclick="toggleVideoAudio()" aria-label="Sound on or off"><span data-icon="volume"></span></button>
+      </div>
+      <div class="chapters"><button type="button" class="chap video-chap-btn is-active" onclick="jumpToChapter(0)"><b>01 // 0:00</b><span data-i18n="chap_1">Wash & Wait Test</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(1)"><b>02 // 0:10</b><span data-i18n="chap_2">Oily vs. Dry Signs</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(2)"><b>03 // 0:20</b><span data-i18n="chap_3">Combination T-Zone</span></button>
+<button type="button" class="chap video-chap-btn" onclick="jumpToChapter(3)"><b>04 // 0:30</b><span data-i18n="chap_4">Sensitive & Normal</span></button>
+</div>
+    </div>
+      <button type="button" class="arrow next" onclick="stepChapter(1)" aria-label="Next chapter"><span data-icon="arrowRight"></span></button>
+    </div>
+    <div class="group right" aria-hidden="true"><img src="assets/img/hero-right.webp" alt="" width="900" height="1200"></div>
+  </div>
+</section>
+<section class="intro"><div class="wrap intro-grid">
+  <div>
+    <span data-i18n="hero_badge" class="overline">Clinical Botanical Dermatology</span>
+    <h1 data-i18n="hero_title">Decode your skin’s <span class="italic text-sage">cellular</span> blueprint.</h1>
+  </div>
+  <div>
+    <p data-i18n="hero_subtitle" class="lead">Watch our clinical guide on identifying Oily, Dry, Combination, or Sensitive skin—then take your 3-question consultation with photo or voice notes.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="consultation.html"><span data-i18n="hero_cta_primary">Answer 3 Skin Questions</span><span data-icon="arrowRight"></span></a>
+      <a class="btn btn-ghost btn-lg" href="formulations.html"><span data-i18n="cta_formulations">View Formulations</span><span data-icon="arrowRight"></span></a>
+    </div>
+    <button type="button" class="text-link" onclick="watchGuide()"><span data-icon="play"></span><span data-i18n="hero_cta_video">Watch Guide</span></button>
+  </div>
+  <div id="hero-login" class="hero-login"></div>
+</div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand"><i></i>SAFELAYER LABORATORIES</span>
+    <p data-i18n="disclaimer">This is a prototype and not medical advice. For ongoing skin problems, see a dermatologist.</p>
+    <p data-i18n="footer_copy">© 2026 SAFELAYER. DHAKA • ZURICH • KYOTO.</p>
+  </div>
+</footer>
+<div id="mobile-cta" class="mobile-cta"><a class="btn btn-primary btn-lg" href="consultation.html"><span data-i18n="hero_cta_primary">Answer 3 Skin Questions</span><span data-icon="arrowRight"></span></a></div>
+<dialog id="auth-modal" class="modal">
+  <div class="dialog-head"><span class="dialog-id">SAFELAYER ID</span><button type="button" class="icon-btn" onclick="closeAuthModal()" aria-label="Close"><span data-icon="x"></span></button></div>
+  <div class="tabs">
+    <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" data-i18n="auth_login_tab">Log in</button>
+    <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" data-i18n="auth_signup_tab">Sign up</button>
+  </div>
+  <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+    <label id="auth-name-field" hidden><span data-i18n="auth_name_label">Full Name</span><input type="text" id="auth-name" autocomplete="name" placeholder="e.g., Ayesha Rahman"></label>
+    <label><span data-i18n="auth_email_label">Email Address</span><input type="email" id="auth-email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label><span data-i18n="auth_pass_label">Password</span><span class="pass"><input type="password" id="auth-password" required placeholder="••••••••"><button type="button" onclick="togglePassword(this)" data-i18n="auth_show">Show</button></span></label>
+    <p data-i18n="auth_demo" class="fine">Demo login only. Please do not use a real password.</p>
+    <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-block">Log in</button>
+  </form>
+</dialog>
+
+<dialog id="bag-drawer" class="drawer">
+  <div class="drawer-in">
+    <div class="dialog-head"><h3 data-i18n="bag_title">Your Daily Regimen</h3><button type="button" class="icon-btn" onclick="toggleBagDrawer()" aria-label="Close"><span data-icon="x"></span></button></div>
+    <div id="bag-items"></div>
+    <div class="drawer-foot">
+      <div class="total"><span data-i18n="bag_total">TOTAL</span><strong id="bag-total">$0</strong></div>
+      <button type="button" id="checkout-btn" class="btn btn-primary btn-block" onclick="reserveRoutine()" data-i18n="bag_checkout">Reserve (demo)</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast-banner" role="status" aria-live="polite"><span id="toast-text"></span></div>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/i18n/en.js"></script>
+<script src="assets/js/i18n/bn.js"></script>
+<script src="assets/js/i18n/i18n.js"></script>
+<script src="assets/js/data/video-chapters.js"></script>
+<script src="assets/js/data/formulations.js"></script>
+<script src="assets/js/data/guides.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/media.js"></script>
+<script src="assets/js/consultation.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/shop.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
